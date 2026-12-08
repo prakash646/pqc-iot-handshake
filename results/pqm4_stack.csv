@@ -1,0 +1,37 @@
+scheme,op,pqm4_row,impl,stack_bytes,note
+ML-KEM-512,keygen,ml-kem-512,m4fspeed,4372,
+ML-KEM-512,encaps,ml-kem-512,m4fspeed,5436,
+ML-KEM-512,decaps,ml-kem-512,m4fspeed,5412,
+ML-KEM-768,keygen,ml-kem-768,m4fspeed,5396,
+ML-KEM-768,encaps,ml-kem-768,m4fspeed,6468,
+ML-KEM-768,decaps,ml-kem-768,m4fspeed,6452,
+ML-KEM-1024,keygen,ml-kem-1024,m4fspeed,6436,
+ML-KEM-1024,encaps,ml-kem-1024,m4fspeed,7500,
+ML-KEM-1024,decaps,ml-kem-1024,m4fspeed,7484,
+HQC-128,keygen,hqc-128,clean,33644,no optimised M4 implementation in pqm4
+HQC-128,encaps,hqc-128,clean,51428,no optimised M4 implementation in pqm4
+HQC-128,decaps,hqc-128,clean,55892,no optimised M4 implementation in pqm4
+ML-DSA-44,keygen,ml-dsa-44,m4f,38296,
+ML-DSA-44,sign,ml-dsa-44,m4f,44816,
+ML-DSA-44,verify,ml-dsa-44,m4f,8912,
+ML-DSA-65,keygen,ml-dsa-65,m4f,60824,
+ML-DSA-65,sign,ml-dsa-65,m4f,68872,
+ML-DSA-65,verify,ml-dsa-65,m4f,9888,
+ML-DSA-87,keygen,ml-dsa-87,m4f,97688,
+ML-DSA-87,sign,ml-dsa-87,m4f,107892,
+ML-DSA-87,verify,ml-dsa-87,m4f,12060,
+Falcon-512,keygen,fndsa_provisional-512,m4f,14348,FIPS 206 draft name FN-DSA
+Falcon-512,sign,fndsa_provisional-512,m4f,41952,FIPS 206 draft name FN-DSA
+Falcon-512,verify,fndsa_provisional-512,m4f,2976,FIPS 206 draft name FN-DSA
+Falcon-padded-512,keygen,fndsa_provisional-512,m4f,14348,"padded variant absent from pqm4; identical core cost, differs only in signature encoding"
+Falcon-padded-512,sign,fndsa_provisional-512,m4f,41952,"padded variant absent from pqm4; identical core cost, differs only in signature encoding"
+Falcon-padded-512,verify,fndsa_provisional-512,m4f,2976,"padded variant absent from pqm4; identical core cost, differs only in signature encoding"
+Falcon-1024,keygen,fndsa_provisional-1024,m4f,27772,FIPS 206 draft name FN-DSA
+Falcon-1024,sign,fndsa_provisional-1024,m4f,81992,FIPS 206 draft name FN-DSA
+Falcon-1024,verify,fndsa_provisional-1024,m4f,5024,FIPS 206 draft name FN-DSA
+SPHINCS+-128f,keygen,sphincs-sha2-128f-simple,clean,2856,no optimised M4 implementation in pqm4
+SPHINCS+-128f,sign,sphincs-sha2-128f-simple,clean,2468,no optimised M4 implementation in pqm4
+SPHINCS+-128f,verify,sphincs-sha2-128f-simple,clean,2664,no optimised M4 implementation in pqm4
+SPHINCS+-128s,keygen,sphincs-sha2-128s-simple,clean,3084,no optimised M4 implementation in pqm4
+SPHINCS+-128s,sign,sphincs-sha2-128s-simple,clean,2556,no optimised M4 implementation in pqm4
+SPHINCS+-128s,verify,sphincs-sha2-128s-simple,clean,1968,no optimised M4 implementation in pqm4

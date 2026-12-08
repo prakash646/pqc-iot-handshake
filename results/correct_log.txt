@@ -1,0 +1,120 @@
+non-selective rows replaced by the closed form : 1568
+under-sampled rows to re-simulate              : 252  at 600 replications
+  [ 10/252] 1s elapsed
+  [ 20/252] 2s elapsed
+  [ 30/252] 3s elapsed
+  [ 40/252] 5s elapsed
+  [ 50/252] 6s elapsed
+  [ 60/252] 8s elapsed
+  [ 70/252] 10s elapsed
+  [ 80/252] 11s elapsed
+  [ 90/252] 12s elapsed
+  [100/252] 14s elapsed
+  [110/252] 16s elapsed
+  [120/252] 17s elapsed
+  [130/252] 18s elapsed
+  [140/252] 19s elapsed
+  [150/252] 20s elapsed
+  [160/252] 21s elapsed
+  [170/252] 23s elapsed
+  [180/252] 24s elapsed
+  [190/252] 25s elapsed
+  [200/252] 27s elapsed
+  [210/252] 28s elapsed
+  [220/252] 29s elapsed
+  [230/252] 30s elapsed
+  [240/252] 31s elapsed
+  [250/252] 33s elapsed
+  [252/252] 33s elapsed
+
+======================================================================================
+configurations the simulation reported as never completing, that in fact do: 83
+======================================================================================
+variant   sig           link        loss brst  sel  reported   actual
+--------------------------------------------------------------------------------------
+KEM-cert  Falcon-512    LoRa-SF12   0.05    Y    N    0.0000   0.0448
+MUT-cert  ML-DSA-44     LoRa-SF12   0.05    Y    N    0.0000   0.0403
+MUT-cert  ML-DSA-87     LoRa-SF7    0.05    N    N    0.0000   0.0369
+MUT-raw   ML-DSA-87     LoRa-SF12   0.05    N    Y    0.0000   0.0350
+MUT-cert  ML-DSA-44     LoRa-SF7    0.10    N    N    0.0000   0.0249
+SIG-cert  ML-DSA-87     LoRa-SF12   0.05    Y    N    0.0000   0.0199
+MUT-cert  ML-DSA-87     LoRa-SF7    0.10    N    Y    0.0000   0.0183
+MUT-raw   SPHINCS+-128s LoRa-SF12   0.05    Y    N    0.0000   0.0148
+KEM-cert  Falcon-512    LoRa-SF12   0.05    N    Y    0.0000   0.0100
+SIG-cert  SPHINCS+-128s LoRa-SF12   0.05    Y    N    0.0000   0.0086
+MUT-cert  ML-DSA-44     LoRa-SF12   0.05    N    Y    0.0000   0.0083
+KEM-cert  ML-DSA-65     LoRa-SF12   0.05    N    N    0.0000   0.0079
+MUT-cert  ML-DSA-65     LoRa-SF12   0.05    Y    N    0.0000   0.0079
+MUT-cert  SPHINCS+-128s LoRa-SF7    0.05    N    N    0.0000   0.0079
+MUT-raw   Falcon-512    LoRa-SF12   0.05    N    N    0.0000   0.0068
+MUT-cert  ML-DSA-87     LoRa-SF12   0.05    Y    Y    0.0000   0.0067
+MUT-cert  SPHINCS+-128s LoRa-SF7    0.10    N    Y    0.0000   0.0067
+SIG-cert  ML-DSA-87     LoRa-SF7    0.10    N    N    0.0000   0.0058
+MUT-raw   SPHINCS+-128s LoRa-SF7    0.10    N    N    0.0000   0.0050
+SIG-raw   ML-DSA-87     LoRa-SF12   0.05    N    N    0.0000   0.0042
+MUT-raw   ML-DSA-65     LoRa-SF12   0.05    N    N    0.0000   0.0042
+SIG-cert  Falcon-512    LoRa-SF12   0.10    N    N    0.0000   0.0037
+SIG-cert  Falcon-padded-512LoRa-SF12   0.10    N    N    0.0000   0.0033
+MUT-cert  SPHINCS+-128s LoRa-SF12   0.05    Y    Y    0.0000   0.0033
+MUT-cert  ML-DSA-65     LoRa-SF7    0.10    N    N    0.0000   0.0023
+SIG-cert  ML-DSA-87     LoRa-SF12   0.05    N    Y    0.0000   0.0017
+MUT-raw   SPHINCS+-128s LoRa-SF12   0.05    N    Y    0.0000   0.0017
+SIG-cert  Falcon-512    LoRa-SF12   0.05    N    N    0.0000   0.0016
+SIG-cert  SPHINCS+-128s LoRa-SF7    0.10    N    N    0.0000   0.0015
+SIG-raw   Falcon-1024   LoRa-SF12   0.10    N    N    0.0000   0.0013
+MUT-cert  ML-DSA-87     LoRa-SF12   0.05    Y    N    0.0000   0.0008
+KEM-raw   -             LoRa-SF12   0.10    N    N    0.0000   0.0007
+SIG-raw   SPHINCS+-128s LoRa-SF12   0.05    N    N    0.0000   0.0005
+MUT-cert  Falcon-512    LoRa-SF12   0.05    N    N    0.0000   0.0005
+KEM-cert  ML-DSA-87     LoRa-SF12   0.05    N    N    0.0000   0.0005
+MUT-raw   Falcon-1024   LoRa-SF12   0.10    N    N    0.0000   0.0003
+KEM-cert  ML-DSA-44     LoRa-SF12   0.10    N    N    0.0000   0.0003
+MUT-cert  Falcon-1024   LoRa-SF12   0.05    N    N    0.0000   0.0002
+KEM-cert  SPHINCS+-128s LoRa-SF12   0.05    N    N    0.0000   0.0002
+KEM-raw   -             LoRa-SF12   0.05    N    N    0.0000   0.0002
+SIG-cert  ML-DSA-65     LoRa-SF12   0.05    N    N    0.0000   0.0002
+MUT-raw   ML-DSA-87     LoRa-SF12   0.05    N    N    0.0000   0.0001
+MUT-cert  Falcon-512    LoRa-SF12   0.10    N    N    0.0000   0.0001
+MUT-cert  Falcon-padded-512LoRa-SF12   0.10    N    N    0.0000   0.0001
+SIG-raw   ML-DSA-65     LoRa-SF12   0.10    N    N    0.0000   0.0001
+MUT-cert  SPHINCS+-128s LoRa-SF12   0.05    Y    N    0.0000   0.0001
+MUT-cert  ML-DSA-87     LoRa-SF7    0.10    N    N    0.0000   0.0001
+MUT-raw   ML-DSA-44     LoRa-SF12   0.10    N    N    0.0000   0.0001
+KEM-cert  Falcon-512    LoRa-SF12   0.05    N    N    0.0000   0.0000
+MUT-cert  ML-DSA-44     LoRa-SF12   0.05    N    N    0.0000   0.0000
+RES-PSK-KEM-             LoRa-SF12   0.10    N    N    0.0000   0.0000
+KEM-cert  Falcon-1024   LoRa-SF12   0.10    N    N    0.0000   0.0000
+KEM-cert  ML-DSA-65     LoRa-SF12   0.10    N    N    0.0000   0.0000
+SIG-raw   Falcon-512    LoRa-SF12   0.10    N    N    0.0000   0.0000
+MUT-cert  SPHINCS+-128s LoRa-SF7    0.10    N    N    0.0000   0.0000
+SIG-cert  ML-DSA-87     LoRa-SF12   0.05    N    N    0.0000   0.0000
+SIG-cert  Falcon-1024   LoRa-SF12   0.10    N    N    0.0000   0.0000
+MUT-raw   Falcon-512    LoRa-SF12   0.10    N    N    0.0000   0.0000
+SIG-raw   ML-DSA-87     LoRa-SF12   0.10    N    N    0.0000   0.0000
+SIG-cert  ML-DSA-44     LoRa-SF12   0.10    N    N    0.0000   0.0000
+MUT-raw   SPHINCS+-128s LoRa-SF12   0.05    N    N    0.0000   0.0000
+MUT-raw   ML-DSA-65     LoRa-SF12   0.10    N    N    0.0000   0.0000
+SIG-cert  SPHINCS+-128s LoRa-SF12   0.05    N    N    0.0000   0.0000
+SIG-cert  Falcon-512    LoRa-SF12   0.10    N    N    0.0000   0.0000
+MUT-cert  ML-DSA-65     LoRa-SF12   0.05    N    N    0.0000   0.0000
+SIG-raw   SPHINCS+-128s LoRa-SF12   0.10    N    N    0.0000   0.0000
+KEM-cert  ML-DSA-87     LoRa-SF12   0.10    N    N    0.0000   0.0000
+MUT-cert  Falcon-512    LoRa-SF12   0.10    N    N    0.0000   0.0000
+KEM-cert  SPHINCS+-128s LoRa-SF12   0.10    N    N    0.0000   0.0000
+SIG-cert  ML-DSA-65     LoRa-SF12   0.10    N    N    0.0000   0.0000
+KEM-raw   -             LoRa-SF12   0.10    N    N    0.0000   0.0000
+MUT-cert  Falcon-1024   LoRa-SF12   0.10    N    N    0.0000   0.0000
+MUT-raw   ML-DSA-87     LoRa-SF12   0.10    N    N    0.0000   0.0000
+MUT-cert  ML-DSA-87     LoRa-SF12   0.05    N    N    0.0000   0.0000
+KEM-cert  Falcon-512    LoRa-SF12   0.10    N    N    0.0000   0.0000
+MUT-cert  ML-DSA-44     LoRa-SF12   0.10    N    N    0.0000   0.0000
+SIG-cert  ML-DSA-87     LoRa-SF12   0.10    N    N    0.0000   0.0000
+MUT-cert  SPHINCS+-128s LoRa-SF12   0.05    N    N    0.0000   0.0000
+MUT-raw   SPHINCS+-128s LoRa-SF12   0.10    N    N    0.0000   0.0000
+SIG-cert  SPHINCS+-128s LoRa-SF12   0.10    N    N    0.0000   0.0000
+MUT-cert  ML-DSA-65     LoRa-SF12   0.10    N    N    0.0000   0.0000
+MUT-cert  ML-DSA-87     LoRa-SF12   0.10    N    N    0.0000   0.0000
+MUT-cert  SPHINCS+-128s LoRa-SF12   0.10    N    N    0.0000   0.0000
+
+largest change in completion probability anywhere: 0.2417
+written: results/link_results_corrected.csv

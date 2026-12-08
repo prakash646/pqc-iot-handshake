@@ -1,0 +1,215 @@
+========================================================================
+1. the scaling-constant bound
+========================================================================
+  primitives compared          36
+  smallest ratio               2.2977   ('Falcon-512', 'keygen')
+  largest ratio                17.7223   ('HQC-128', 'keygen')
+  median ratio                 5.9502
+  spread kmax/kmin             7.713
+  minimax constant k*          6.3813
+  worst-case relative error    177.7%
+  numerical search, 20001 candidates:
+    best constant found        6.3813   (predicted 6.3813)
+    its worst-case error       177.7%   (predicted 177.7%)
+
+========================================================================
+2. the crossover rate, closed form vs the 34-point sweep
+========================================================================
+  variant   node          closed form         sweep   threshold
+  ------------------------------------------------------------------
+  SIG-raw   initiator            none          none   no crossover
+  SIG-raw   responder       73.2 kbps     71.5 kbps   exists
+  SIG-cert  initiator            none          none   no crossover
+  SIG-cert  responder      197.9 kbps    193.5 kbps   exists
+  MUT-raw   initiator      180.4 kbps    176.3 kbps   exists
+  MUT-raw   responder      178.7 kbps    174.7 kbps   exists
+  MUT-cert  initiator      838.0 kbps    709.9 kbps   exists
+  MUT-cert  responder      822.4 kbps    699.0 kbps   exists
+
+  mechanism, SIG-raw with the node as responder (it signs):
+    on-air bytes   ML-DSA   5,613   Falcon   3,273
+    frames         ML-DSA      43   Falcon      26
+    compute        ML-DSA    67.9 ms  Falcon   357.3 ms
+    bits saved by Falcon              18,720 bits
+    seconds Falcon pays for it        255.71 ms
+    ratio = crossover rate              73.2 kbps
+
+========================================================================
+3. the Gilbert-Elliott fragment operator
+========================================================================
+  stationary distribution (G, B) = (0.8333, 0.1667)
+  avg loss 0.05  ->  l_B = 0.30, q_G = 0.0060, q_B = 0.2700
+    fragment dropped after 4 attempts   from G 1.181e-04   from B 5.314e-03
+    expected attempts per fragment      from G 1.0081   from B 1.3626
+  avg loss 0.10  ->  l_B = 0.60, q_G = 0.0120, q_B = 0.5400
+    fragment dropped after 4 attempts   from G 1.890e-03   from B 8.503e-02
+    expected attempts per fragment      from G 1.0220   from B 1.9891
+
+==============================================================================
+analysis vs Monte-Carlo, 1568 configurations (non-selective)
+==============================================================================
+
+airtime, relative error of the analysis (%)
+           count   mean  50%     min     max
+link                                        
+802.15.4   392.0 -0.024  0.0  -1.974   1.605
+BLE-4.2+   392.0 -0.026  0.0  -1.225   1.273
+LoRa-SF12  392.0  0.122  0.0 -23.033  25.076
+LoRa-SF7   392.0  0.038 -0.0 -14.422  21.172
+
+success probability, absolute error
+                count     mean      50%      min      max
+link      loss                                           
+802.15.4  0.00   98.0  0.00000  0.00000  0.00000  0.00000
+          0.05  196.0 -0.00000 -0.00000 -0.00009  0.00000
+          0.10   98.0 -0.00000 -0.00000 -0.00000 -0.00000
+BLE-4.2+  0.00   98.0  0.00000  0.00000  0.00000  0.00000
+          0.05  196.0 -0.00003 -0.00000 -0.00053  0.00310
+          0.10   98.0 -0.00000 -0.00000 -0.00000 -0.00000
+LoRa-SF12 0.00   98.0  0.00000  0.00000  0.00000  0.00000
+          0.05  196.0 -0.00031  0.00011 -0.13222  0.07847
+          0.10   98.0 -0.00076  0.00000 -0.05564  0.01422
+LoRa-SF7  0.00   98.0  0.00000  0.00000  0.00000  0.00000
+          0.05  196.0 -0.00090 -0.00064 -0.18689  0.11204
+          0.10   98.0 -0.00121  0.00008 -0.05742  0.05369
+
+by replication count:
+runs
+40     5.854
+300    0.738
+
+lossless rows only (should be exact):
+  n = 392   max |air err| = 0.000000%   max |succ err| = 0.00e+00
+
+written: results/analysis_vs_sim.csv
+
+============================================================================================================
+A. RAM depends on the role, because stack depends on the operation
+============================================================================================================
+scheme                  sign    verify   ratio       keygen
+------------------------------------------------------------------------------------------------------------
+ML-DSA-44             44,816     8,912    5.0x     38,296
+ML-DSA-65             68,872     9,888    7.0x     60,824
+ML-DSA-87            107,892    12,060    8.9x     97,688
+Falcon-512            41,952     2,976   14.1x     14,348
+Falcon-1024           81,992     5,024   16.3x     27,772
+SPHINCS+-128f          2,468     2,664    0.9x      2,856
+SPHINCS+-128s          2,556     1,968    1.3x      3,084
+
+============================================================================================================
+B. selected parameter pair, within each authentication model
+============================================================================================================
+
+  KEM-raw
+    rate        RAM    node       lvl  chosen                           latency  RAM used  limited by
+    ------------------------------------------------------------------------------------------------
+    LoRa SF12   32 kB  initiator  1    ML-KEM-512+-                     109.4 s     6.9 kB  ML-KEM-512 encaps
+    LoRa SF12   32 kB  responder  1    ML-KEM-512+-                     109.3 s     6.9 kB  ML-KEM-512 encaps
+    LoRa SF12   64 kB  initiator  1    ML-KEM-512+-                     109.4 s     6.9 kB  ML-KEM-512 encaps
+    LoRa SF12   64 kB  responder  1    ML-KEM-512+-                     109.3 s     6.9 kB  ML-KEM-512 encaps
+    LoRa SF7    32 kB  initiator  1    ML-KEM-512+-                    5,042 ms     6.9 kB  ML-KEM-512 encaps
+    LoRa SF7    32 kB  responder  1    ML-KEM-512+-                    5,036 ms     6.9 kB  ML-KEM-512 encaps
+    LoRa SF7    64 kB  initiator  1    ML-KEM-512+-                    5,042 ms     6.9 kB  ML-KEM-512 encaps
+    LoRa SF7    64 kB  responder  1    ML-KEM-512+-                    5,036 ms     6.9 kB  ML-KEM-512 encaps
+    802.15.4    32 kB  initiator  1    ML-KEM-512+-                      184 ms     6.9 kB  ML-KEM-512 encaps
+    802.15.4    32 kB  responder  1    ML-KEM-512+-                      178 ms     6.9 kB  ML-KEM-512 encaps
+    802.15.4    64 kB  initiator  1    ML-KEM-512+-                      184 ms     6.9 kB  ML-KEM-512 encaps
+    802.15.4    64 kB  responder  1    ML-KEM-512+-                      178 ms     6.9 kB  ML-KEM-512 encaps
+    BLE 1M      32 kB  initiator  1    ML-KEM-512+-                      102 ms     6.9 kB  ML-KEM-512 encaps
+    BLE 1M      32 kB  responder  1    ML-KEM-512+-                       96 ms     6.9 kB  ML-KEM-512 encaps
+    BLE 1M      64 kB  initiator  1    ML-KEM-512+-                      102 ms     6.9 kB  ML-KEM-512 encaps
+    BLE 1M      64 kB  responder  1    ML-KEM-512+-                       96 ms     6.9 kB  ML-KEM-512 encaps
+
+  SIG-raw
+    rate        RAM    node       lvl  chosen                           latency  RAM used  limited by
+    ------------------------------------------------------------------------------------------------
+    LoRa SF12   32 kB  initiator  1    ML-KEM-512+Falcon-512            104.8 s     6.7 kB  ML-KEM-512 decaps
+    LoRa SF12   32 kB  responder  1    ML-KEM-512+SPHINCS+-128s         533.3 s    13.8 kB  ML-KEM-512 encaps
+    LoRa SF12   64 kB  initiator  1    ML-KEM-512+Falcon-512            104.8 s     6.7 kB  ML-KEM-512 decaps
+    LoRa SF12   64 kB  responder  1    ML-KEM-512+Falcon-512            105.1 s    42.4 kB  Falcon-512 sign
+    LoRa SF7    32 kB  initiator  1    ML-KEM-512+Falcon-512           4,838 ms     6.7 kB  ML-KEM-512 decaps
+    LoRa SF7    32 kB  responder  1    ML-KEM-512+SPHINCS+-128f          43.0 s    22.8 kB  ML-KEM-512 encaps
+    LoRa SF7    64 kB  initiator  1    ML-KEM-512+Falcon-512           4,838 ms     6.7 kB  ML-KEM-512 decaps
+    LoRa SF7    64 kB  responder  1    ML-KEM-512+Falcon-512           5,170 ms    42.4 kB  Falcon-512 sign
+    802.15.4    32 kB  initiator  1    ML-KEM-512+Falcon-512             182 ms     6.7 kB  ML-KEM-512 decaps
+    802.15.4    32 kB  responder  1    ML-KEM-512+SPHINCS+-128f        6,959 ms    22.8 kB  ML-KEM-512 encaps
+    802.15.4    64 kB  initiator  1    ML-KEM-512+Falcon-512             182 ms     6.7 kB  ML-KEM-512 decaps
+    802.15.4    64 kB  responder  1    ML-KEM-512+ML-DSA-44              333 ms    46.9 kB  ML-DSA-44 sign
+    BLE 1M      32 kB  initiator  1    ML-KEM-512+Falcon-512             103 ms     6.7 kB  ML-KEM-512 decaps
+    BLE 1M      32 kB  responder  1    ML-KEM-512+SPHINCS+-128f        6,351 ms    22.8 kB  ML-KEM-512 encaps
+    BLE 1M      64 kB  initiator  1    ML-KEM-512+Falcon-512             103 ms     6.7 kB  ML-KEM-512 decaps
+    BLE 1M      64 kB  responder  1    ML-KEM-512+ML-DSA-44              198 ms    46.9 kB  ML-DSA-44 sign
+
+  SIG-cert
+    rate        RAM    node       lvl  chosen                           latency  RAM used  limited by
+    ------------------------------------------------------------------------------------------------
+    LoRa SF12   32 kB  initiator  1    ML-KEM-512+Falcon-512            172.4 s     8.3 kB  ML-KEM-512 decaps
+    LoRa SF12   32 kB  responder  1    ML-KEM-512+SPHINCS+-128s         873.4 s    21.5 kB  ML-KEM-512 encaps
+    LoRa SF12   64 kB  initiator  1    ML-KEM-512+Falcon-512            172.4 s     8.3 kB  ML-KEM-512 decaps
+    LoRa SF12   64 kB  responder  1    ML-KEM-512+Falcon-512            172.7 s    44.0 kB  Falcon-512 sign
+    LoRa SF7    32 kB  initiator  1    ML-KEM-512+Falcon-512           7,948 ms     8.3 kB  ML-KEM-512 decaps
+    LoRa SF7    32 kB  responder  1    ML-KEM-512+SPHINCS+-128s         154.3 s    21.5 kB  ML-KEM-512 encaps
+    LoRa SF7    64 kB  initiator  1    ML-KEM-512+Falcon-512           7,948 ms     8.3 kB  ML-KEM-512 decaps
+    LoRa SF7    64 kB  responder  1    ML-KEM-512+Falcon-512           8,273 ms    44.0 kB  Falcon-512 sign
+    802.15.4    32 kB  initiator  1    ML-KEM-512+Falcon-512             289 ms     8.3 kB  ML-KEM-512 decaps
+    802.15.4    32 kB  responder  1    ML-KEM-512+SPHINCS+-128s         120.8 s    21.5 kB  ML-KEM-512 encaps
+    802.15.4    64 kB  initiator  1    ML-KEM-512+Falcon-512             289 ms     8.3 kB  ML-KEM-512 decaps
+    802.15.4    64 kB  responder  1    ML-KEM-512+ML-DSA-44              570 ms    50.6 kB  ML-DSA-44 sign
+    BLE 1M      32 kB  initiator  1    ML-KEM-512+Falcon-padded-512      159 ms     8.3 kB  ML-KEM-512 decaps
+    BLE 1M      32 kB  responder  1    ML-KEM-512+SPHINCS+-128s         120.2 s    21.5 kB  ML-KEM-512 encaps
+    BLE 1M      64 kB  initiator  1    ML-KEM-512+Falcon-padded-512      159 ms     8.3 kB  ML-KEM-512 decaps
+    BLE 1M      64 kB  responder  1    ML-KEM-512+ML-DSA-44              314 ms    50.6 kB  ML-DSA-44 sign
+
+  MUT-raw
+    rate        RAM    node       lvl  chosen                           latency  RAM used  limited by
+    ------------------------------------------------------------------------------------------------
+    LoRa SF12   32 kB  initiator  1    ML-KEM-512+SPHINCS+-128s         871.5 s    13.8 kB  ML-KEM-512 decaps
+    LoRa SF12   32 kB  responder  1    ML-KEM-512+SPHINCS+-128s         871.5 s    13.8 kB  ML-KEM-512 encaps
+    LoRa SF12   64 kB  initiator  1    ML-KEM-512+Falcon-512            133.7 s    42.4 kB  Falcon-512 sign
+    LoRa SF12   64 kB  responder  1    ML-KEM-512+Falcon-512            133.7 s    42.4 kB  Falcon-512 sign
+    LoRa SF7    32 kB  initiator  1    ML-KEM-512+SPHINCS+-128f          77.4 s    22.8 kB  ML-KEM-512 decaps
+    LoRa SF7    32 kB  responder  1    ML-KEM-512+SPHINCS+-128f          77.2 s    22.8 kB  ML-KEM-512 encaps
+    LoRa SF7    64 kB  initiator  1    ML-KEM-512+Falcon-512           6,499 ms    42.4 kB  Falcon-512 sign
+    LoRa SF7    64 kB  responder  1    ML-KEM-512+Falcon-512           6,492 ms    42.4 kB  Falcon-512 sign
+    802.15.4    32 kB  initiator  1    ML-KEM-512+SPHINCS+-128f        8,648 ms    22.8 kB  ML-KEM-512 decaps
+    802.15.4    32 kB  responder  1    ML-KEM-512+SPHINCS+-128f        8,499 ms    22.8 kB  ML-KEM-512 encaps
+    802.15.4    64 kB  initiator  1    ML-KEM-512+ML-DSA-44              516 ms    46.9 kB  ML-DSA-44 sign
+    802.15.4    64 kB  responder  1    ML-KEM-512+ML-DSA-44              507 ms    46.9 kB  ML-DSA-44 sign
+    BLE 1M      32 kB  initiator  1    ML-KEM-512+SPHINCS+-128f        7,489 ms    22.8 kB  ML-KEM-512 decaps
+    BLE 1M      32 kB  responder  1    ML-KEM-512+SPHINCS+-128f        7,339 ms    22.8 kB  ML-KEM-512 encaps
+    BLE 1M      64 kB  initiator  1    ML-KEM-512+ML-DSA-44              304 ms    46.9 kB  ML-DSA-44 sign
+    BLE 1M      64 kB  responder  1    ML-KEM-512+ML-DSA-44              295 ms    46.9 kB  ML-DSA-44 sign
+
+  MUT-cert
+    rate        RAM    node       lvl  chosen                           latency  RAM used  limited by
+    ------------------------------------------------------------------------------------------------
+    LoRa SF12   32 kB  initiator  1    ML-KEM-512+SPHINCS+-128s       1,552.0 s    21.5 kB  ML-KEM-512 decaps
+    LoRa SF12   32 kB  responder  1    ML-KEM-512+SPHINCS+-128s       1,552.0 s    21.5 kB  ML-KEM-512 encaps
+    LoRa SF12   64 kB  initiator  1    ML-KEM-512+Falcon-512            266.8 s    44.0 kB  Falcon-512 sign
+    LoRa SF12   64 kB  responder  1    ML-KEM-512+Falcon-512            266.8 s    44.0 kB  Falcon-512 sign
+    LoRa SF7    32 kB  initiator  1    ML-KEM-512+SPHINCS+-128s         186.2 s    21.5 kB  ML-KEM-512 decaps
+    LoRa SF7    32 kB  responder  1    ML-KEM-512+SPHINCS+-128s         186.2 s    21.5 kB  ML-KEM-512 encaps
+    LoRa SF7    64 kB  initiator  1    ML-KEM-512+Falcon-512             12.6 s    44.0 kB  Falcon-512 sign
+    LoRa SF7    64 kB  responder  1    ML-KEM-512+Falcon-512             12.6 s    44.0 kB  Falcon-512 sign
+    802.15.4    32 kB  initiator  1    ML-KEM-512+SPHINCS+-128s         122.6 s    21.5 kB  ML-KEM-512 decaps
+    802.15.4    32 kB  responder  1    ML-KEM-512+SPHINCS+-128s         122.6 s    21.5 kB  ML-KEM-512 encaps
+    802.15.4    64 kB  initiator  1    ML-KEM-512+Falcon-512             774 ms    44.0 kB  Falcon-512 sign
+    802.15.4    64 kB  responder  1    ML-KEM-512+Falcon-512             766 ms    44.0 kB  Falcon-512 sign
+    BLE 1M      32 kB  initiator  1    ML-KEM-512+SPHINCS+-128s         121.5 s    21.5 kB  ML-KEM-512 decaps
+    BLE 1M      32 kB  responder  1    ML-KEM-512+SPHINCS+-128s         121.5 s    21.5 kB  ML-KEM-512 encaps
+    BLE 1M      64 kB  initiator  1    ML-KEM-512+ML-DSA-44              558 ms    50.6 kB  ML-DSA-44 sign
+    BLE 1M      64 kB  responder  1    ML-KEM-512+ML-DSA-44              548 ms    50.6 kB  ML-DSA-44 sign
+
+============================================================================================================
+C. decision regions: which signature wins, as the rate varies
+============================================================================================================
+  SIG-raw   initiator            none   Falcon-512 at every rate
+  SIG-raw   responder       73.2 kbps   Falcon-512 below / ML-DSA-44 above
+  SIG-cert  initiator            none   Falcon-512 at every rate
+  SIG-cert  responder      197.9 kbps   Falcon-512 below / ML-DSA-44 above
+  MUT-raw   initiator      180.4 kbps   Falcon-512 below / ML-DSA-44 above
+  MUT-raw   responder      178.7 kbps   Falcon-512 below / ML-DSA-44 above
+  MUT-cert  initiator      838.0 kbps   Falcon-512 below / ML-DSA-44 above
+  MUT-cert  responder      822.4 kbps   Falcon-512 below / ML-DSA-44 above
+
+written: results/selection.csv, results/decision_regions.csv

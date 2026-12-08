@@ -1,0 +1,13 @@
+counter frequency: 2100.0 MHz
+ML-KEM-512         done (decaps mismatches: 0)
+ML-KEM-768         done (decaps mismatches: 0)
+ML-KEM-1024        done (decaps mismatches: 0)
+HQC-128            done (decaps mismatches: 0)
+ML-DSA-44          done (verify failures: 0)
+ML-DSA-65          done (verify failures: 0)
+ML-DSA-87          done (verify failures: 0)
+Falcon-512         done (verify failures: 0)
+Falcon-padded-512  done (verify failures: 0)
+Falcon-1024        done (verify failures: 0)
+SPHINCS+-128f      done (verify failures: 0)
+SPHINCS+-128s      done (verify failures: 0)

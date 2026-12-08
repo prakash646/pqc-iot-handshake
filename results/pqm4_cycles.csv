@@ -1,0 +1,37 @@
+scheme,op,pqm4_row,impl,cycles_mean,cycles_min,cycles_max,note
+ML-KEM-512,keygen,ml-kem-512,m4fspeed,392423,392211,392614,
+ML-KEM-512,encaps,ml-kem-512,m4fspeed,390881,390671,391073,
+ML-KEM-512,decaps,ml-kem-512,m4fspeed,428167,427955,428357,
+ML-KEM-768,keygen,ml-kem-768,m4fspeed,642096,639116,651103,
+ML-KEM-768,encaps,ml-kem-768,m4fspeed,658754,655785,667769,
+ML-KEM-768,decaps,ml-kem-768,m4fspeed,707827,704858,716842,
+ML-KEM-1024,keygen,ml-kem-1024,m4fspeed,1018976,1014877,1026934,
+ML-KEM-1024,encaps,ml-kem-1024,m4fspeed,1031565,1027454,1039544,
+ML-KEM-1024,decaps,ml-kem-1024,m4fspeed,1094008,1089897,1101987,
+HQC-128,keygen,hqc-128,clean,52705201,52705180,52705224,no optimised M4 implementation in pqm4
+HQC-128,encaps,hqc-128,clean,105650897,105650877,105650927,no optimised M4 implementation in pqm4
+HQC-128,decaps,hqc-128,clean,159569179,159569176,159569183,no optimised M4 implementation in pqm4
+ML-DSA-44,keygen,ml-dsa-44,m4f,1426025,1379650,1466529,
+ML-DSA-44,sign,ml-dsa-44,m4f,3943121,1812557,17009165,
+ML-DSA-44,verify,ml-dsa-44,m4f,1421623,1420738,1422362,
+ML-DSA-65,keygen,ml-dsa-65,m4f,2516006,2514337,2517453,
+ML-DSA-65,sign,ml-dsa-65,m4f,6193171,2918295,26008621,
+ML-DSA-65,verify,ml-dsa-65,m4f,2415944,2415109,2416730,
+ML-DSA-87,keygen,ml-dsa-87,m4f,4275859,4188469,4340256,
+ML-DSA-87,sign,ml-dsa-87,m4f,7947380,4880711,29357607,
+ML-DSA-87,verify,ml-dsa-87,m4f,4193104,4191862,4194249,
+Falcon-512,keygen,fndsa_provisional-512,m4f,67693338,57825106,81542705,FIPS 206 draft name FN-DSA
+Falcon-512,sign,fndsa_provisional-512,m4f,22469685,22280159,22594542,FIPS 206 draft name FN-DSA
+Falcon-512,verify,fndsa_provisional-512,m4f,396949,390368,406553,FIPS 206 draft name FN-DSA
+Falcon-padded-512,keygen,fndsa_provisional-512,m4f,67693338,57825106,81542705,"padded variant absent from pqm4; identical core cost, differs only in signature encoding"
+Falcon-padded-512,sign,fndsa_provisional-512,m4f,22469685,22280159,22594542,"padded variant absent from pqm4; identical core cost, differs only in signature encoding"
+Falcon-padded-512,verify,fndsa_provisional-512,m4f,396949,390368,406553,"padded variant absent from pqm4; identical core cost, differs only in signature encoding"
+Falcon-1024,keygen,fndsa_provisional-1024,m4f,308608613,195536229,763483542,FIPS 206 draft name FN-DSA
+Falcon-1024,sign,fndsa_provisional-1024,m4f,48321135,48158227,48398718,FIPS 206 draft name FN-DSA
+Falcon-1024,verify,fndsa_provisional-1024,m4f,793856,782604,799182,FIPS 206 draft name FN-DSA
+SPHINCS+-128f,keygen,sphincs-sha2-128f-simple,clean,15742990,15742958,15742996,no optimised M4 implementation in pqm4
+SPHINCS+-128f,sign,sphincs-sha2-128f-simple,clean,368575228,368575193,368575246,no optimised M4 implementation in pqm4
+SPHINCS+-128f,verify,sphincs-sha2-128f-simple,clean,21923628,21369867,22456717,no optimised M4 implementation in pqm4
+SPHINCS+-128s,keygen,sphincs-sha2-128s-simple,clean,1007731522,1007731504,1007731551,no optimised M4 implementation in pqm4
+SPHINCS+-128s,sign,sphincs-sha2-128s-simple,clean,7657558168,7657558117,7657558212,no optimised M4 implementation in pqm4
+SPHINCS+-128s,verify,sphincs-sha2-128s-simple,clean,7471794,7228491,7797915,no optimised M4 implementation in pqm4

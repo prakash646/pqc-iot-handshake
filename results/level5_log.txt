@@ -1,0 +1,66 @@
+========================================================================================================
+A. the threshold at NIST level 1 and level 5
+========================================================================================================
+design    node       level  pair                          latency r*     energy r*
+--------------------------------------------------------------------------------------------------------
+SIG-raw   responder  1      Falcon-512 vs ML-DSA-44      73.2 kbit/s  162.0 kbit/s
+SIG-raw   responder  5      Falcon-1024 vs ML-DSA-87     63.4 kbit/s  138.3 kbit/s
+
+SIG-raw   initiator  1      Falcon-512 vs ML-DSA-44             none          none
+SIG-raw   initiator  5      Falcon-1024 vs ML-DSA-87            none          none
+
+SIG-cert  responder  1      Falcon-512 vs ML-DSA-44     197.9 kbit/s  582.1 kbit/s
+SIG-cert  responder  5      Falcon-1024 vs ML-DSA-87    169.7 kbit/s  468.3 kbit/s
+
+SIG-cert  initiator  1      Falcon-512 vs ML-DSA-44             none          none
+SIG-cert  initiator  5      Falcon-1024 vs ML-DSA-87            none          none
+
+MUT-raw   responder  1      Falcon-512 vs ML-DSA-44     178.7 kbit/s  519.3 kbit/s
+MUT-raw   responder  5      Falcon-1024 vs ML-DSA-87    158.3 kbit/s  443.7 kbit/s
+
+MUT-raw   initiator  1      Falcon-512 vs ML-DSA-44     180.4 kbit/s  526.4 kbit/s
+MUT-raw   initiator  5      Falcon-1024 vs ML-DSA-87    157.2 kbit/s  439.3 kbit/s
+
+MUT-cert  responder  1      Falcon-512 vs ML-DSA-44     822.4 kbit/s          none
+MUT-cert  responder  5      Falcon-1024 vs ML-DSA-87    743.3 kbit/s          none
+
+MUT-cert  initiator  1      Falcon-512 vs ML-DSA-44     838.0 kbit/s          none
+MUT-cert  initiator  5      Falcon-1024 vs ML-DSA-87    807.3 kbit/s          none
+
+========================================================================================================
+B. why it moves: both sides of the ratio grow
+========================================================================================================
+  SIG-raw, node as responder:
+    level 1: Falcon saves    18,720 bits, pays    255.7 ms  ->      73.2 kbit/s
+    level 5: Falcon saves    36,088 bits, pays    569.3 ms  ->      63.4 kbit/s
+
+  MUT-cert, node as responder:
+    level 1: Falcon saves    84,896 bits, pays    103.2 ms  ->     822.4 kbit/s
+    level 5: Falcon saves   161,488 bits, pays    217.3 ms  ->     743.3 kbit/s
+
+========================================================================================================
+C. memory at level 5: the same ordering as level 1, further apart
+========================================================================================================
+  Falcon-512    m4f        speed        41,952 B      351 ms
+  Falcon-512    ref        portable     42,124 B      774 ms
+  ML-DSA-44     m4fstack   stack         5,080 B      190 ms
+  ML-DSA-44     m4f        speed        44,816 B       62 ms
+  ML-DSA-44     clean      portable     51,976 B      124 ms
+  Falcon-1024   m4f        speed        81,992 B      755 ms
+  Falcon-1024   ref        portable     82,276 B     1680 ms
+  ML-DSA-87     m4fstack   stack         8,144 B      521 ms
+  ML-DSA-87     m4f        speed       107,892 B      124 ms
+  ML-DSA-87     clean      portable    122,740 B      243 ms
+
+  The speed-optimised ML-DSA needs more signing stack than Falcon at
+  BOTH levels, and the gap widens: 1.07x at level 1, 1.32x at level 5.
+    Falcon-1024 (m4f)         81,992 B      755 ms
+    ML-DSA-87   (m4f)        107,892 B      124 ms   1.32x Falcon's stack
+    ML-DSA-87   (m4fstack)     8,144 B      521 ms   10.1x LESS than Falcon
+
+  So the level-5 conclusion is the level-1 one, sharper: the only way
+  to sign at level 5 inside a small budget is the stack-optimised
+  ML-DSA, and it is the slower of the two implementations but still
+  1.45x faster than Falcon-1024.
+
+written: results/level5_crossover.csv

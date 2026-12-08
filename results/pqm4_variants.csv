@@ -1,0 +1,82 @@
+scheme,impl,impl_role,op,pqm4_row,cycles_mean,cycles_min,cycles_max,stack_bytes,note
+ML-KEM-512,m4fspeed,speed,keygen,ml-kem-512,392423,392211,392614,4372,
+ML-KEM-512,m4fspeed,speed,encaps,ml-kem-512,390881,390671,391073,5436,
+ML-KEM-512,m4fspeed,speed,decaps,ml-kem-512,428167,427955,428357,5412,
+ML-KEM-512,m4fstack,stack,keygen,ml-kem-512,392224,391772,392541,2300,
+ML-KEM-512,m4fstack,stack,encaps,ml-kem-512,392864,392407,393181,2348,
+ML-KEM-512,m4fstack,stack,decaps,ml-kem-512,430202,429745,430519,2332,
+ML-KEM-512,clean,portable,keygen,ml-kem-512,595793,595576,595971,6152,
+ML-KEM-512,clean,portable,encaps,ml-kem-512,700605,700383,700779,8784,
+ML-KEM-512,clean,portable,decaps,ml-kem-512,888653,888436,888831,9560,
+ML-KEM-768,m4fspeed,speed,keygen,ml-kem-768,642096,639116,651103,5396,
+ML-KEM-768,m4fspeed,speed,encaps,ml-kem-768,658754,655785,667769,6468,
+ML-KEM-768,m4fspeed,speed,decaps,ml-kem-768,707827,704858,716842,6452,
+ML-KEM-768,m4fstack,stack,keygen,ml-kem-768,644195,640433,652374,2820,
+ML-KEM-768,m4fstack,stack,encaps,ml-kem-768,664654,660893,672834,2860,
+ML-KEM-768,m4fstack,stack,decaps,ml-kem-768,714194,710433,722374,2844,
+ML-KEM-768,clean,portable,keygen,ml-kem-768,988722,985880,998135,10248,
+ML-KEM-768,clean,portable,encaps,ml-kem-768,1138225,1135419,1147634,13384,
+ML-KEM-768,clean,portable,decaps,ml-kem-768,1387984,1385144,1397397,14480,
+ML-KEM-1024,m4fspeed,speed,keygen,ml-kem-1024,1018976,1014877,1026934,6436,
+ML-KEM-1024,m4fspeed,speed,encaps,ml-kem-1024,1031565,1027454,1039544,7500,
+ML-KEM-1024,m4fspeed,speed,decaps,ml-kem-1024,1094008,1089897,1101987,7484,
+ML-KEM-1024,m4fstack,stack,keygen,ml-kem-1024,1020202,1017478,1029553,3332,
+ML-KEM-1024,m4fstack,stack,encaps,ml-kem-1024,1037953,1035260,1047298,3372,
+ML-KEM-1024,m4fstack,stack,decaps,ml-kem-1024,1100982,1098251,1110327,3356,
+ML-KEM-1024,clean,portable,keygen,ml-kem-1024,1536343,1535750,1536698,15128,
+ML-KEM-1024,clean,portable,encaps,ml-kem-1024,1708071,1707476,1708427,18776,
+ML-KEM-1024,clean,portable,decaps,ml-kem-1024,2020327,2019721,2020672,20352,
+HQC-128,clean,portable,keygen,hqc-128,52705201,52705180,52705224,33644,no optimised M4 implementation in pqm4
+HQC-128,clean,portable,encaps,hqc-128,105650897,105650877,105650927,51428,no optimised M4 implementation in pqm4
+HQC-128,clean,portable,decaps,hqc-128,159569179,159569176,159569183,55892,no optimised M4 implementation in pqm4
+ML-DSA-44,m4f,speed,keygen,ml-dsa-44,1426025,1379650,1466529,38296,
+ML-DSA-44,m4f,speed,sign,ml-dsa-44,3943121,1812557,17009165,44816,
+ML-DSA-44,m4f,speed,verify,ml-dsa-44,1421623,1420738,1422362,8912,
+ML-DSA-44,m4fstack,stack,keygen,ml-dsa-44,1799062,1685053,1902006,4408,
+ML-DSA-44,m4fstack,stack,sign,ml-dsa-44,12134284,3901973,65357843,5080,
+ML-DSA-44,m4fstack,stack,verify,ml-dsa-44,3242333,3199001,3279836,2712,
+ML-DSA-44,clean,portable,keygen,ml-dsa-44,1874405,1827873,1914904,38304,
+ML-DSA-44,clean,portable,sign,ml-dsa-44,7925955,3322507,33055004,51976,
+ML-DSA-44,clean,portable,verify,ml-dsa-44,2063096,2062599,2063590,36308,
+ML-DSA-65,m4f,speed,keygen,ml-dsa-65,2516006,2514337,2517453,60824,
+ML-DSA-65,m4f,speed,sign,ml-dsa-65,6193171,2918295,26008621,68872,
+ML-DSA-65,m4f,speed,verify,ml-dsa-65,2415944,2415109,2416730,9888,
+ML-DSA-65,m4fstack,stack,keygen,ml-dsa-65,3412622,3406495,3418945,4408,
+ML-DSA-65,m4fstack,stack,sign,ml-dsa-65,24421526,6735243,164688347,6616,
+ML-DSA-65,m4fstack,stack,verify,ml-dsa-65,5732397,5688990,5783258,2712,
+ML-DSA-65,clean,portable,keygen,ml-dsa-65,3205533,3204116,3206864,60832,
+ML-DSA-65,clean,portable,sign,ml-dsa-65,12359056,5098254,70122163,79624,
+ML-DSA-65,clean,portable,verify,ml-dsa-65,3377305,3376896,3377714,57736,
+ML-DSA-87,m4f,speed,keygen,ml-dsa-87,4275859,4188469,4340256,97688,
+ML-DSA-87,m4f,speed,sign,ml-dsa-87,7947380,4880711,29357607,107892,
+ML-DSA-87,m4f,speed,verify,ml-dsa-87,4193104,4191862,4194249,12060,
+ML-DSA-87,m4fstack,stack,keygen,ml-dsa-87,5820537,5484663,6113363,4408,
+ML-DSA-87,m4fstack,stack,sign,ml-dsa-87,33357899,11168408,170850278,8144,
+ML-DSA-87,m4fstack,stack,verify,ml-dsa-87,9911514,9852116,9969829,2720,
+ML-DSA-87,clean,portable,keygen,ml-dsa-87,5341863,5276084,5406569,97696,
+ML-DSA-87,clean,portable,sign,ml-dsa-87,15579513,7954385,82615659,122740,
+ML-DSA-87,clean,portable,verify,ml-dsa-87,5610203,5609675,5610695,92948,
+Falcon-512,m4f,speed,keygen,fndsa_provisional-512,67693338,57825106,81542705,14348,FIPS 206 draft name FN-DSA
+Falcon-512,m4f,speed,sign,fndsa_provisional-512,22469685,22280159,22594542,41952,FIPS 206 draft name FN-DSA
+Falcon-512,m4f,speed,verify,fndsa_provisional-512,396949,390368,406553,2976,FIPS 206 draft name FN-DSA
+Falcon-512,ref,portable,keygen,fndsa_provisional-512,85699591,64822516,132207505,14380,FIPS 206 draft name FN-DSA
+Falcon-512,ref,portable,sign,fndsa_provisional-512,49522949,49325465,49631598,42124,FIPS 206 draft name FN-DSA
+Falcon-512,ref,portable,verify,fndsa_provisional-512,731387,714301,738870,3260,FIPS 206 draft name FN-DSA
+Falcon-padded-512,m4f,speed,keygen,fndsa_provisional-512,67693338,57825106,81542705,14348,"padded variant absent from pqm4; identical core cost, differs only in signature encoding"
+Falcon-padded-512,m4f,speed,sign,fndsa_provisional-512,22469685,22280159,22594542,41952,"padded variant absent from pqm4; identical core cost, differs only in signature encoding"
+Falcon-padded-512,m4f,speed,verify,fndsa_provisional-512,396949,390368,406553,2976,"padded variant absent from pqm4; identical core cost, differs only in signature encoding"
+Falcon-padded-512,ref,portable,keygen,fndsa_provisional-512,85699591,64822516,132207505,14380,"padded variant absent from pqm4; identical core cost, differs only in signature encoding"
+Falcon-padded-512,ref,portable,sign,fndsa_provisional-512,49522949,49325465,49631598,42124,"padded variant absent from pqm4; identical core cost, differs only in signature encoding"
+Falcon-padded-512,ref,portable,verify,fndsa_provisional-512,731387,714301,738870,3260,"padded variant absent from pqm4; identical core cost, differs only in signature encoding"
+Falcon-1024,m4f,speed,keygen,fndsa_provisional-1024,308608613,195536229,763483542,27772,FIPS 206 draft name FN-DSA
+Falcon-1024,m4f,speed,sign,fndsa_provisional-1024,48321135,48158227,48398718,81992,FIPS 206 draft name FN-DSA
+Falcon-1024,m4f,speed,verify,fndsa_provisional-1024,793856,782604,799182,5024,FIPS 206 draft name FN-DSA
+Falcon-1024,ref,portable,keygen,fndsa_provisional-1024,274928016,217869128,448029028,27676,FIPS 206 draft name FN-DSA
+Falcon-1024,ref,portable,sign,fndsa_provisional-1024,107512779,107106716,107788566,82276,FIPS 206 draft name FN-DSA
+Falcon-1024,ref,portable,verify,fndsa_provisional-1024,1461795,1444739,1469817,5308,FIPS 206 draft name FN-DSA
+SPHINCS+-128f,clean,portable,keygen,sphincs-sha2-128f-simple,15742990,15742958,15742996,2856,no optimised M4 implementation in pqm4
+SPHINCS+-128f,clean,portable,sign,sphincs-sha2-128f-simple,368575228,368575193,368575246,2468,no optimised M4 implementation in pqm4
+SPHINCS+-128f,clean,portable,verify,sphincs-sha2-128f-simple,21923628,21369867,22456717,2664,no optimised M4 implementation in pqm4
+SPHINCS+-128s,clean,portable,keygen,sphincs-sha2-128s-simple,1007731522,1007731504,1007731551,3084,no optimised M4 implementation in pqm4
+SPHINCS+-128s,clean,portable,sign,sphincs-sha2-128s-simple,7657558168,7657558117,7657558212,2556,no optimised M4 implementation in pqm4
+SPHINCS+-128s,clean,portable,verify,sphincs-sha2-128s-simple,7471794,7228491,7797915,1968,no optimised M4 implementation in pqm4

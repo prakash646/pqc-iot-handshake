@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the paper below."
+authors:
+  - family-names: Prakash
+    given-names: Mangali
+    orcid: "https://orcid.org/0000-0001-8710-6163"
+    affiliation: "SRM University-AP"
+  - family-names: Singh
+    given-names: Prashant
+    affiliation: "SRM University-AP"
+  - family-names: Ashwini
+    given-names: Pithani
+    affiliation: "SRM University-AP"
+  - family-names: Punnam Chander
+    given-names: Gaddala
+    affiliation: "SRM University-AP"
+title: "Link rate decides the signature scheme: measured post-quantum handshake cost on constrained IoT radios"
+year: 2026

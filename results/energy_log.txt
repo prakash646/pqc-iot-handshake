@@ -1,0 +1,83 @@
+====================================================================================================
+A. energy per handshake, by link and signature scheme
+   constrained node as responder (it signs); no loss
+====================================================================================================
+link       variant   sig              compute        TX        RX      total   radio  per CR2032
+----------------------------------------------------------------------------------------------------
+802.15.4   SIG-raw   Falcon-512         3.54m     1.87m     1.16m      6.56mJ     46%     370,391
+802.15.4   SIG-raw   ML-DSA-44          0.67m     3.95m     1.16m      5.78mJ     88%     420,410
+802.15.4   MUT-cert  Falcon-512         3.67m     3.71m     3.88m     11.26mJ     67%     215,826
+802.15.4   MUT-cert  ML-DSA-44          1.11m     8.50m     8.76m     18.37mJ     94%     132,313
+
+BLE-4.2+   SIG-raw   Falcon-512         3.54m     0.30m     0.18m      4.01mJ     12%     605,254
+BLE-4.2+   SIG-raw   ML-DSA-44          0.67m     0.64m     0.18m      1.49mJ     55%   1,631,960
+BLE-4.2+   MUT-cert  Falcon-512         3.67m     0.60m     0.60m      4.87mJ     25%     499,118
+BLE-4.2+   MUT-cert  ML-DSA-44          1.11m     1.36m     1.35m      3.82mJ     71%     635,631
+
+LoRa-SF7   SIG-raw   Falcon-512         3.54m   336.17m    18.72m    358.43mJ     99%       6,780
+LoRa-SF7   SIG-raw   ML-DSA-44          0.67m   731.81m    18.72m    751.20mJ    100%       3,235
+LoRa-SF7   MUT-cert  Falcon-512         3.67m   687.54m    65.33m    756.54mJ    100%       3,212
+LoRa-SF7   MUT-cert  ML-DSA-44          1.11m  1574.28m   147.51m   1722.90mJ    100%       1,410
+
+LoRa-SF12  SIG-raw   Falcon-512         3.54m 11158.73m   610.85m  11773.12mJ    100%         206
+LoRa-SF12  SIG-raw   ML-DSA-44          0.67m 24091.36m   610.85m  24702.88mJ    100%          98
+LoRa-SF12  MUT-cert  Falcon-512         3.67m 22627.12m  2153.36m  24784.15mJ    100%          98
+LoRa-SF12  MUT-cert  ML-DSA-44          1.11m 51887.55m  4871.84m  56760.51mJ    100%          43
+
+====================================================================================================
+B. where the energy goes, and why it flips
+====================================================================================================
+  802.15.4    I_tx/I_cpu =   1.9x   radio share  46.1%   total     6.56 mJ
+  BLE-4.2+    I_tx/I_cpu =   1.9x   radio share  11.9%   total     4.01 mJ
+  LoRa-SF7    I_tx/I_cpu =  13.6x   radio share  99.0%   total   358.43 mJ
+
+  The ratio of transmit current to CPU current is what decides
+  whether a compact signature or a fast one saves energy, exactly as
+  the ratio of airtime to compute decides latency in Theorem 2.
+
+====================================================================================================
+C. what a coin cell can actually deliver
+====================================================================================================
+  CR2032 coin        225 mAh   max sustained ~   15 mA   coin cell, high internal resistance
+  2x AA alkaline    2000 mAh   max sustained ~  500 mA   conservative capacity at a low duty cycle
+
+  802.15.4    needs   6.4 mA to transmit   within a CR2032
+  BLE-4.2+    needs   6.4 mA to transmit   within a CR2032
+  LoRa-SF7    needs  45.0 mA to transmit   BEYOND a CR2032
+
+  The SX1262 draws 45 mA transmitting at +14 dBm with the optimal PA setting,
+  and 90 mA without it. Either exceeds what a CR2032 can source, so a
+  LoRaWAN node cannot be coin-cell powered whatever the cryptography
+  costs. Energy-per-handshake is the wrong question for that link; the
+  right one is how many handshakes fit in the duty cycle.
+
+====================================================================================================
+D. sensitivity: the generic +14 dBm PA setting
+====================================================================================================
+  SX1262 +14 dBm optimal  ( 45 mA):    358.43 mJ per handshake, radio 99.0%
+  SX1262 +14 dBm generic  ( 90 mA):    694.59 mJ per handshake, radio 99.5%
+
+written: results/energy.csv
+
+====================================================================================================
+E. the energy threshold is a different rate from the latency threshold
+====================================================================================================
+variant    node           latency r*     energy r*    ratio   cheaper below / above
+----------------------------------------------------------------------------------------------------
+SIG-raw    responder     73.2 kbit/s  162.0 kbit/s    2.21x   Falcon below / ML-DSA above
+SIG-raw    initiator            none          none        -   latency: no threshold; energy: Falcon-512 at every rate
+SIG-cert   responder    197.8 kbit/s  582.1 kbit/s    2.94x   Falcon below / ML-DSA above
+SIG-cert   initiator            none          none        -   latency: no threshold; energy: Falcon-512 at every rate
+MUT-raw    responder    181.9 kbit/s  519.3 kbit/s    2.86x   Falcon below / ML-DSA above
+MUT-raw    initiator    183.6 kbit/s  526.4 kbit/s    2.87x   Falcon below / ML-DSA above
+MUT-cert   responder    851.7 kbit/s          none        -   latency: threshold; energy: Falcon-512 at every rate
+MUT-cert   initiator    868.7 kbit/s          none        -   latency: threshold; energy: Falcon-512 at every rate
+
+  Energy weights airtime by the transmit current and compute by the CPU
+  current; latency weights both by one. On this radio the transmit
+  current is the larger, so airtime counts for more in energy than in
+  time and the compact signature stays ahead to a higher rate. A design
+  tuned for latency is therefore not tuned for battery life, and the
+  band between the two thresholds is where the two answers disagree.
+
+written: results/energy_thresholds.csv
